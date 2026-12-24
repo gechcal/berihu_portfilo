@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Berihu Tigabey — Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #eef2f7;
+            --surface: rgba(255, 255, 255, 0.92);
+            --surface-solid: #ffffff;
+            --text: #0f172a;
+            --muted: #475569;
+            --border: rgba(15, 23, 42, 0.1);
+            --accent: #2563eb;
+            --accent-2: #06b6d4;
+            --tag-bg: #dbeafe;
+            --tag-text: #1d4ed8;
+            --shadow: 0 18px 40px -18px rgba(15, 23, 42, 0.25);
+        }
+
+        body.dark-mode {
+            --bg: #070d19;
+            --surface: rgba(15, 23, 42, 0.88);
+            --surface-solid: #111c33;
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+            --border: rgba(148, 163, 184, 0.16);
+            --accent: #38bdf8;
+            --accent-2: #818cf8;
+            --tag-bg: rgba(56, 189, 248, 0.16);
+            --tag-text: #7dd3fc;
+            --shadow: 0 20px 45px -20px rgba(0, 0, 0, 0.65);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background:
+                radial-gradient(circle at 12% 10%, rgba(37, 99, 235, 0.16), transparent 42%),
+                radial-gradient(circle at 88% 18%, rgba(6, 182, 212, 0.14), transparent 40%),
+                var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+            padding-bottom: 88px;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            background: linear-gradient(90deg, var(--accent), var(--accent-2));
+            z-index: 2000;
+        }
+
+        header {
+            background: linear-gradient(135deg, #091326 0%, #13284d 55%, #0f3b5e 100%);
+            color: #fff;
+            padding: 3rem 1.25rem 2.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .avatar-wrap {
+            width: 168px;
+            height: 168px;
+            margin: 0 auto 1rem;
+            padding: 4px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #38bdf8, #818cf8, #22c55e);
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+        }
+
+        .avatar-wrap img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: 50% 8%;
+            transform: scale(0.96);
+            background: #0f172a;
+            display: block;
+        }
+
+        .badge-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            margin-bottom: 0.75rem;
+        }
+
+        header h1 {
+            font-size: clamp(1.85rem, 4vw, 2.7rem);
+            font-weight: 800;
+            letter-spacing: 0.6px;
+        }
+
+        header p {
+            color: #cbd5e1;
+            font-size: 1rem;
+            margin-top: 0.35rem;
+        }
+
+        .header-actions {
+            margin-top: 1.25rem;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .btn-primary,
+        .btn-ghost {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0.65rem 1.15rem;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #38bdf8, #2563eb);
+            color: #fff;
+        }
+
+        .btn-ghost {
+            background: rgba(255, 255, 255, 0.12);
+            color: #fff;
+            border-color: rgba(255, 255, 255, 0.24);
+        }
+
+        .theme-top-btn {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+        }
+
+        nav.top-nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            padding: 0.65rem 0.75rem;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(14px);
+        }
+
+        nav.top-nav a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 8px;
+        }
+
+        nav.top-nav a:hover,
+        nav.top-nav a.active {
+            color: var(--accent);
+            background: var(--tag-bg);
+        }
+
+        .container {
+            max-width: 1020px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.1rem 1.25rem;
+            box-shadow: var(--shadow);
+        }
+
+        .stat-card strong {
+            display: block;
+            font-size: 1.5rem;
+            color: var(--accent);
+        }
+
+        .stat-card span {
+            font-size: 0.84rem;
+            color: var(--muted);
+        }
+
+        section {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 1.85rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(12px);
+        }
+
+        section h2 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+        }
+
+        .skill-box {
+            background: var(--surface-solid);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 0.85rem 1rem;
+        }
+
+        .skill-top {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.88rem;
+            font-weight: 700;
+            margin-bottom: 0.45rem;
+        }
+
+        .skill-bar {
+            height: 7px;
+            border-radius: 999px;
+            background: rgba(148, 163, 184, 0.22);
+            overflow: hidden;
+        }
+
+        .skill-fill {
+            height: 100%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-2));
+        }
+
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.15rem;
+        }
+
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-btn {
+            border: 1px solid var(--border);
+            background: var(--surface-solid);
+            color: var(--text);
+            padding: 6px 12px;
+            border-radius: 9px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .filter-btn.active {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+        }
+
+        .search-input {
+            min-width: 220px;
+            padding: 7px 12px;
+            border-radius: 9px;
+            border: 1px solid var(--border);
+            background: var(--surface-solid);
+            color: var(--text);
+            font-size: 0.86rem;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 14px;
+        }
+
+        .project-card {
+            background: var(--surface-solid);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 0.85rem;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent);
+        }
+
+        .project-card h3 {
+            font-size: 1.04rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .project-card p {
+            font-size: 0.88rem;
+            color: var(--muted);
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .tag {
+            font-size: 0.74rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 6px;
+            background: var(--tag-bg);
+            color: var(--tag-text);
+        }
+
+        .detail-link {
+            align-self: flex-start;
+            background: none;
+            border: none;
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 0.84rem;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .contact-meta {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .meta-item {
+            background: var(--surface-solid);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 0.85rem 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 0.88rem;
+        }
+
+        .copy-btn {
+            border: 1px solid var(--border);
+            background: var(--bg);
+            color: var(--text);
+            padding: 5px 10px;
+            border-radius: 7px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .contact-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .contact-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.86rem;
+        }
+
+        .telegram { background: #229ed9; }
+        .whatsapp { background: #16a34a; }
+        .github   { background: #1e293b; }
+        .linkedin { background: #0a66c2; }
+        .email    { background: #475569; }
+
+        .message-form {
+            display: grid;
+            gap: 10px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 10px;
+        }
+
+        .message-form input,
+        .message-form textarea {
+            width: 100%;
+            padding: 0.75rem 0.9rem;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--surface-solid);
+            color: var(--text);
+            font-size: 0.9rem;
+        }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.72);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            z-index: 3000;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-card {
+            max-width: 520px;
+            width: 100%;
+            background: var(--surface-solid);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .modal-card h3 {
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+        }
+
+        .modal-card p {
+            color: var(--muted);
+            font-size: 0.92rem;
+            margin-bottom: 1.1rem;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 84px;
+            right: 16px;
+            background: #0f172a;
+            color: #fff;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.2s ease;
+            pointer-events: none;
+            z-index: 4000;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .bottom-menu {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 1500;
+            display: flex;
+            gap: 8px;
+            padding: 10px 12px;
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            backdrop-filter: blur(14px);
+        }
+
+        .bottom-item {
+            flex: 1;
+            text-align: center;
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: #fff;
+            background: var(--accent);
+            border: none;
+            cursor: pointer;
+        }
+
+        footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.85rem;
+            padding: 1.5rem 1rem 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <header>
+        <button class="btn-ghost theme-top-btn theme-toggle-btn" type="button">Dark Mode</button>
+        <div class="badge-pill"><i class="fa-solid fa-sparkles"></i></div>
+        <div class="avatar-wrap">
+            <img
+                src="1794761989381.jpg"
+                alt="Berihu Tigabey"
+                onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22><rect width=%22200%22 height=%22200%22 fill=%22%231e293b%22/><text x=%2250%25%22 y=%2254%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%2338bdf8%22 font-family=%22sans-serif%22 font-size=%2264%22 font-weight=%22700%22>BT</text></svg>'"
+            >
+        </div>
+        <h1>BERIHU TIGABEY</h1>
+        <p>Building relational databases, PHP/MySQL web apps, and practical software tools.</p>
+        <div class="header-actions">
+            <a class="btn-primary" href="#projects"><i class="fa-solid fa-folder-open"></i> Explore Projects</a>
+            <a class="btn-ghost" href="https://t.me/berihu2129" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-telegram"></i> Telegram @berihu21</a>
+        </div>
+    </header>
+
+    <nav class="top-nav" aria-label="Sections">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <main class="container">
+        <div class="stats-grid">
+            <div class="stat-card"><strong>5+</strong><span>Completed Systems</span></div>
+            <div class="stat-card"><strong>6</strong><span>Core Languages &amp; DBs</span></div>
+            <div class="stat-card"><strong>IS</strong><span>Information Systems Focus</span></div>
+            <div class="stat-card"><strong>24/7</strong><span>Direct Messaging</span></div>
+        </div>
+
+        <section id="home">
+            <h2><i class="fa-solid fa-house"></i> Hello, Welcome!</h2>
+            <p>I am <strong>Berihu Tigabey</strong>. I design and build web applications, database-backed workflows, and localized software solutions.</p>
+        </section>
+
+        <section id="about">
+            <h2><i class="fa-solid fa-user"></i> About Me</h2>
+            <p>Focused on database architecture, full-stack web development, and software engineering fundamentals—turning local institutional and commercial operations into reliable tools.</p>
+        </section>
+
+        <section id="education">
+            <h2><i class="fa-solid fa-graduation-cap"></i> My Education</h2>
+            <p>Information Systems Department — studying systems analysis, relational modeling, SQL optimization, and application architecture.</p>
+        </section>
+
+        <section id="skills">
+            <h2><i class="fa-solid fa-code"></i> My Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-box"><div class="skill-top"><span>HTML5 &amp; CSS3</span><span>90%</span></div><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
+                <div class="skill-box"><div class="skill-top"><span>PHP &amp; MySQL</span><span>85%</span></div><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+                <div class="skill-box"><div class="skill-top"><span>JavaScript</span><span>78%</span></div><div class="skill-bar"><div class="skill-fill" style="width:78%"></div></div></div>
+                <div class="skill-box"><div class="skill-top"><span>Java</span><span>80%</span></div><div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div></div>
+                <div class="skill-box"><div class="skill-top"><span>SQLite</span><span>82%</span></div><div class="skill-bar"><div class="skill-fill" style="width:82%"></div></div></div>
+            </div>
+        </section>
+
+        <section id="projects">
+            <h2><i class="fa-solid fa-diagram-project"></i> My Projects</h2>
+            <div class="toolbar">
+                <div class="filter-bar">
+                    <button class="filter-btn active" type="button" data-filter="all">All</button>
+                    <button class="filter-btn" type="button" data-filter="web">Web &amp; PHP</button>
+                    <button class="filter-btn" type="button" data-filter="db">Databases</button>
+                    <button class="filter-btn" type="button" data-filter="mobile">Mobile</button>
+                </div>
+                <input class="search-input" id="projectSearch" type="search" placeholder="Search projects...">
+            </div>
+
+            <div class="projects-grid">
+                <article class="project-card" data-category="web" data-title="Personal Portfolio Website" data-summary="Responsive portfolio with theme persistence, scroll tracking, filterable projects, and direct contact tools.">
+                    <div>
+                        <h3>1. Personal Portfolio Website</h3>
+                        <p>Responsive portfolio featuring theme persistence, section navigation, and direct messaging links.</p>
+                    </div>
+                    <div class="project-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JS</span></div>
+                    <button class="detail-link" type="button">View details →</button>
+                </article>
+
+                <article class="project-card" data-category="db" data-title="Student Registration System" data-summary="Structured student enrollment and record management system designed for clean validation and retrieval.">
+                    <div>
+                        <h3>2. Student Registration System</h3>
+                        <p>Streamlines student records, enrollment tracking, and reporting workflows.</p>
+                    </div>
+                    <div class="project-tags"><span class="tag">Records</span><span class="tag">SQL</span></div>
+                    <button class="detail-link" type="button">View details →</button>
+                </article>
+
+                <article class="project-card" data-category="web db" data-title="Online Shopping System" data-summary="Full-stack e-commerce web app built with HTML, CSS, PHP, and MySQL for catalogs, carts, and orders.">
+                    <div>
+                        <h3>3. Online Shopping System</h3>
+                        <p>E-commerce platform managing product catalogs, shopping carts, and customer orders.</p>
+                    </div>
+                    <div class="project-tags"><span class="tag">PHP</span><span class="tag">MySQL</span></div>
+                    <button class="detail-link" type="button">View details →</button>
+                </article>
+
+                <article class="project-card" data-category="db" data-title="Wereda Database System" data-summary="Centralized administrative database system built to organize and query local resident records.">
+                    <div>
+                        <h3>4. Wereda Database System</h3>
+                        <p>Centralized administrative database for local resident and office records.</p>
+                    </div>
+                    <div class="project-tags"><span class="tag">Database</span><span class="tag">Admin</span></div>
+                    <button class="detail-link" type="button">View details →</button>
+                </article>
+
+                <article class="project-card" data-category="mobile" data-title="Ethiopian Calendar (Advanced Edition)" data-summary="Android-ready calendar with 12 months plus Pagume, Evangelist years, fixed holidays, analog clock, notes, and Amharic/English toggles.">
+                    <div>
+                        <h3>5. Ethiopian Calendar (Advanced)</h3>
+                        <p>12 months + Pagume, Evangelist years, holidays, analog clock, notes, Amharic/English.</p>
+                    </div>
+                    <div class="project-tags"><span class="tag">Android</span><span class="tag">Amharic/EN</span></div>
+                    <button class="detail-link" type="button">View details →</button>
+                </article>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2><i class="fa-solid fa-address-book"></i> Contact Me</h2>
+            <div class="contact-meta">
+                <div class="meta-item"><span><strong>Telegram:</strong> @berihu2129</span><button class="copy-btn" type="button" data-copy="@berihu21">Copy</button></div>
+                <div class="meta-item"><span><strong>Phone:</strong> 0956482761</span><button class="copy-btn" type="button" data-copy="0956482761">Copy</button></div>
+                <div class="meta-item"><span><strong>WhatsApp:</strong> @berhi19</span><button class="copy-btn" type="button" data-copy="@berhi19">Copy</button></div>
+                <div class="meta-item"><span><strong>Email:</strong> berihutigabey@gmail.com</span><button class="copy-btn" type="button" data-copy="berihutigabey@gmail.com">Copy</button></div>
+            </div>
+
+            <div class="contact-links">
+                <a class="contact-btn telegram" href="https://t.me/berihu2129" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-telegram"></i> Telegram</a>
+                <a class="contact-btn whatsapp" href="https://wa.me/251956482761" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+                <a class="contact-btn github" href="https://github.com/berihu292721" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> GitHub</a>
+               
+                <a class="contact-btn email" href="mailto:berihutigabey@gmail.com"><i class="fa-solid fa-envelope"></i> Email</a>
+            </div>
+
+            <form class="message-form" id="quickMessageForm">
+                <div class="form-row">
+                    <input type="text" id="senderName" placeholder="Your name" required>
+                    <input type="text" id="senderContact" placeholder="Your email or phone" required>
+                </div>
+                <textarea id="senderMessage" rows="3" placeholder="Write your message..." required></textarea>
+                <button class="btn-primary" type="submit" style="justify-self:start;">Send via Email App</button>
+            </form>
+        </section>
+
+        <footer>&copy; 2026 Berihu Tigabey. All rights reserved.</footer>
+    </main>
+
+    <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-card">
+            <h3 id="modalTitle"></h3>
+            <p id="modalSummary"></p>
+            <button class="btn-primary" id="closeModalBtn" type="button">Close</button>
+        </div>
+    </div>
+
+    <nav class="bottom-menu" aria-label="Quick bar">
+        <a href="#contact" class="bottom-item">Contact Me</a>
+        <button type="button" class="bottom-item theme-toggle-btn">Dark Mode</button>
+    </nav>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        (() => {
+            const KEY = "portfolioTheme";
+            let toastTimer;
+
+            function toast(msg) {
+                const el = document.getElementById("toast");
+                el.textContent = msg;
+                el.classList.add("show");
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => el.classList.remove("show"), 2000);
+            }
+
+            function applyTheme(dark) {
+                document.body.classList.toggle("dark-mode", dark);
+                const label = dark ? "Light Mode" : "Dark Mode";
+                document.querySelectorAll(".theme-toggle-btn").forEach((b) => (b.textContent = label));
+            }
+
+            function toggleTheme() {
+                const next = !document.body.classList.contains("dark-mode");
+                localStorage.setItem(KEY, next ? "dark" : "light");
+                applyTheme(next);
+            }
+
+            document.addEventListener("DOMContentLoaded", () => {
+                const saved = localStorage.getItem(KEY);
+                const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+                applyTheme(saved ? saved === "dark" : prefersDark);
+                document.querySelectorAll(".theme-toggle-btn").forEach((b) => b.addEventListener("click", toggleTheme));
+
+                window.addEventListener("scroll", () => {
+                    const max = document.documentElement.scrollHeight - window.innerHeight;
+                    const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+                    document.getElementById("scrollProgress").style.width = pct + "%";
+                });
+
+                const cards = [...document.querySelectorAll(".project-card")];
+                const filterBtns = [...document.querySelectorAll(".filter-btn")];
+                const searchInput = document.getElementById("projectSearch");
+                let activeFilter = "all";
+
+                function renderProjects() {
+                    const q = searchInput.value.trim().toLowerCase();
+                    cards.forEach((c) => {
+                        const cats = c.dataset.category.split(" ");
+                        const text = (c.dataset.title + " " + c.dataset.summary).toLowerCase();
+                        const matchCat = activeFilter === "all" || cats.includes(activeFilter);
+                        const matchText = !q || text.includes(q);
+                        c.style.display = matchCat && matchText ? "flex" : "none";
+                    });
+                }
+
+                filterBtns.forEach((btn) => {
+                    btn.addEventListener("click", () => {
+                        filterBtns.forEach((b) => b.classList.remove("active"));
+                        btn.classList.add("active");
+                        activeFilter = btn.dataset.filter;
+                        renderProjects();
+                    });
+                });
+                searchInput.addEventListener("input", renderProjects);
+
+                const modal = document.getElementById("projectModal");
+                document.querySelectorAll(".detail-link").forEach((btn) => {
+                    btn.addEventListener("click", () => {
+                        const card = btn.closest(".project-card");
+                        document.getElementById("modalTitle").textContent = card.dataset.title;
+                        document.getElementById("modalSummary").textContent = card.dataset.summary;
+                        modal.classList.add("open");
+                    });
+                });
+                document.getElementById("closeModalBtn").addEventListener("click", () => modal.classList.remove("open"));
+                modal.addEventListener("click", (e) => {
+                    if (e.target === modal) modal.classList.remove("open");
+                });
+
+                document.querySelectorAll(".copy-btn").forEach((btn) => {
+                    btn.addEventListener("click", async () => {
+                        const val = btn.dataset.copy;
+                        try {
+                            await navigator.clipboard.writeText(val);
+                        } catch (_) {}
+                        toast("Copied: " + val);
+                    });
+                });
+
+                document.getElementById("quickMessageForm").addEventListener("submit", (e) => {
+                    e.preventDefault();
+                    const name = document.getElementById("senderName").value.trim();
+                    const contact = document.getElementById("senderContact").value.trim();
+                    const msg = document.getElementById("senderMessage").value.trim();
+                    window.location.href =
+                        `mailto:berihutigabey@gmail.com?subject=${encodeURIComponent("Portfolio Inquiry from " + name)}` +
+                        `&body=${encodeURIComponent(`Name: ${name}\nContact: ${contact}\n\n${msg}`)}`;
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
